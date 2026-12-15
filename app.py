@@ -2,6 +2,7 @@ from flask import Flask, request, jsonify
 
 app = Flask(__name__)
 
+
 @app.route("/join", methods=["GET"])
 def join():
     uid = request.args.get("uid", "").strip()
@@ -25,6 +26,7 @@ def join():
         },
         "auth_provided": bool(pwd)
     }), 200
+
 
 if __name__ == "__main__":
     app.run(host="127.0.0.1", port=5000, debug=True)
