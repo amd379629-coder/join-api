@@ -4,6 +4,7 @@ app = Flask(__name__)
 
 
 @app.route("/join", methods=["GET"])
+@app.route("/api/join", methods=["GET"])
 def join():
     uid = request.args.get("uid", "").strip()
     pwd = request.args.get("pass", "").strip()
