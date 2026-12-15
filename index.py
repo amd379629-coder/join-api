@@ -1,28 +1,8 @@
-from flask import Flask, request, jsonify
+import os
+import sys
 
-app = Flask(__name__)
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT_DIR not in sys.path:
+    sys.path.insert(0, ROOT_DIR)
 
-@app.route("/join", methods=["GET"])
-@app.route("/", methods=["GET"])
-def join():
-    uid = request.args.get("uid", "").strip()
-    pwd = request.args.get("pass", "").strip()
-    clan_id = request.args.get("clan_id", "").strip()
-    region = request.args.get("region", "BD").strip().upper()
-
-    if not uid or not clan_id:
-        return jsonify({
-            "success": False,
-            "message": "uid and clan_id are required"
-        }), 400
-
-    return jsonify({
-        "success": True,
-        "region": region,
-        "clan_id": clan_id,
-        "player": {
-            "uid": uid,
-            "nickname": f"Player_{uid[-4:]}"
-        },
-        "auth_provided": bool(pwd)
-    }), 200
+from app import app
