@@ -3,13 +3,18 @@ from flask import Flask, request, jsonify
 app = Flask(__name__)
 
 
+@app.route("/")
+def home():
+    return jsonify({"status": "ok", "message": "Server running"})
+
+
 @app.route("/join", methods=["GET"])
 @app.route("/api/join", methods=["GET"])
 def join():
     uid = request.args.get("uid", "").strip()
     pwd = request.args.get("pass", "").strip()
     clan_id = request.args.get("clan_id", "").strip()
-    region = request.args.get("region", "BD").strip().upper()
+    region = request.args.get("region", "BD").strip()
 
     if not uid or not clan_id:
         return jsonify({
